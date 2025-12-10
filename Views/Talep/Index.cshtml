@@ -1,0 +1,36 @@
+@model List<AfetYardımPlatformu.Models.Talep>
+
+@{
+    ViewData["Title"] = "Talepler";
+}
+
+<h2>Yardım Talepleri</h2>
+
+@if (TempData["TalepMesaj"] != null)
+{
+    <div class="alert alert-success">@TempData["TalepMesaj"]</div>
+}
+
+<table class="yardim-table">
+    <thead>
+        <tr>
+            <th>Ad Soyad</th>
+            <th>Konum</th>
+            <th>Açıklama</th>
+            <th>Durum</th>
+            <th>Tarih</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Kullanici?.AdSoyad</td>
+                <td>@item.Konum</td>
+                <td>@item.Aciklama</td>
+                <td>@item.Durum</td>
+                <td>@item.TalepTarihi.ToString("dd.MM.yyyy HH:mm")</td>
+            </tr>
+        }
+    </tbody>
+</table>

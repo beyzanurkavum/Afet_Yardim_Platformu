@@ -1,0 +1,25 @@
+@model List<AfetYardımPlatformu.Models.Kullanici>
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2>Kullanıcı Listesi</h2>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Ad Soyad</th>
+            <th>TC No</th>
+            <th>Rol</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var k in Model)
+        {
+            <tr>
+                <td>@k.AdSoyad</td>
+                <td>@k.TcNo</td>
+                <td>@k.Rol</td>
+            </tr>
+        }
+    </tbody>
+</table> 

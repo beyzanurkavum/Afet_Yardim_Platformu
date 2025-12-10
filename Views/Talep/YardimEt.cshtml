@@ -1,0 +1,91 @@
+@model AfetYardımPlatformu.Models.Talep
+@{
+    ViewData["Title"] = "Yardım Et";
+}
+<style>
+    .yardim-kart {
+        max-width: 500px;
+        margin: 40px auto 24px auto;
+        background: #fff;
+        border-radius: 18px;
+        box-shadow: 0 6px 32px 0 rgba(60,72,88,0.15);
+        padding: 32px 28px 24px 28px;
+        font-size: 1.1rem;
+    }
+    .yardim-kart h2 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #2563eb;
+        margin-bottom: 18px;
+        text-align: center;
+    }
+    .yardim-kart .talep-bilgi {
+        background: #f4f6fb;
+        border-radius: 12px;
+        padding: 18px 16px;
+        margin-bottom: 18px;
+        border-left: 6px solid #2563eb;
+    }
+    .yardim-kart .talep-bilgi span {
+        display: block;
+        margin-bottom: 6px;
+    }
+    .yardim-kart .onay-form label {
+        font-weight: 500;
+        margin-top: 10px;
+    }
+    .yardim-kart .onay-form input,
+    .yardim-kart .onay-form textarea {
+        width: 100%;
+        border-radius: 8px;
+        border: 1px solid #cbd5e1;
+        padding: 8px 10px;
+        margin-bottom: 10px;
+        font-size: 1rem;
+        background: #f8fafc;
+    }
+    .yardim-kart .onay-form textarea {
+        min-height: 60px;
+        resize: vertical;
+    }
+    .yardim-kart .onay-form .btn {
+        min-width: 120px;
+        font-weight: 600;
+        border-radius: 2rem;
+        margin-right: 10px;
+        font-size: 1.05rem;
+    }
+    .yardim-kart .uyari {
+        margin-top: 18px;
+        font-size: 0.98rem;
+        color: #555;
+        background: #f8fafc;
+        border-radius: 8px;
+        padding: 10px 14px;
+        border-left: 4px solid #2563eb;
+    }
+</style>
+<div class="yardim-kart">
+    <h2>🆘 Yardım Talebi</h2>
+    <div class="talep-bilgi">
+        <span>📍 <b>Konum:</b> @Model.Konum</span>
+        <span>🕓 <b>Talep Tarihi:</b> @Model.TalepTarihi.ToString("dd MMMM yyyy, HH:mm")</span>
+        <span>📝 <b>Açıklama:</b> @Model.Aciklama</span>
+        <span>🔴 <b>Önem Derecesi:</b> @Model.Durum</span>
+    </div>
+    <div class="mb-2" style="font-size:1.02rem; color:#444;">📌 Lütfen bu yardımı üstlenmeden önce bilgileri kontrol ediniz.</div>
+    <hr />
+    <form class="onay-form" method="post">
+        <label>📍 Bulunduğun Konum:</label>
+        <input type="text" name="Konum" placeholder="Enlem, Boylam" required />
+        <label>🗒️ Notun (isteğe bağlı):</label>
+        <textarea name="Not" placeholder="Buraya yazabilirsiniz... Örneğin: 15 dakika içinde yoldayım."></textarea>
+        <div class="d-flex justify-content-between mt-3">
+            <button type="submit" class="btn btn-success">✅ Yardımı Onayla</button>
+            <a href="/Gonullu/Talepler" class="btn btn-outline-danger">❌ Vazgeç</a>
+        </div>
+    </form>
+    <div class="uyari">
+        🔒 Bu işlem kaydedilecek ve yönetici tarafından görülecektir.
+    </div>
+</div> 

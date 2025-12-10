@@ -1,0 +1,62 @@
+@model AfetYardımPlatformu.Models.Kullanici
+@{
+    ViewData["Title"] = "Giriş Yap";
+}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
+<style>
+    .login-bg {
+        background: linear-gradient(120deg, #2563eb 0%, #60a5fa 100%);
+        min-height: 100vh;
+    }
+    .login-card {
+        max-width: 400px;
+        margin: 0 auto;
+        border-radius: 1.5rem;
+        background: rgba(255,255,255,0.97);
+        box-shadow: 0 4px 24px 0 rgba(30,64,175,0.10);
+        padding: 2.5rem 2rem;
+    }
+    .login-title {
+        font-weight: 700;
+        color: #2563eb;
+    }
+    .form-control {
+        border-radius: 1.2rem;
+        font-size: 1.1rem;
+    }
+    .btn-primary {
+        border-radius: 2rem;
+        font-size: 1.1rem;
+        padding: 0.7rem 2rem;
+    }
+</style>
+
+<div class="login-bg d-flex align-items-center justify-content-center">
+    <div class="login-card">
+        <div class="text-center mb-4">
+            <span class="display-3 text-primary"><i class="bi bi-person-circle"></i></span>
+            <h2 class="login-title mb-2">Giriş Yap</h2>
+            <p class="text-muted">Afet Yardım Platformu</p>
+        </div>
+        @if (ViewBag.Hata != null)
+        {
+            <div class="alert alert-danger">@ViewBag.Hata</div>
+        }
+        <form asp-action="Login" method="post">
+            <div class="mb-3">
+                <label class="form-label">TC Kimlik No</label>
+                <input asp-for="TcNo" class="form-control" maxlength="11" required inputmode="numeric" />
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Şifre</label>
+                <input asp-for="Sifre" class="form-control" type="password" required />
+            </div>
+            <div class="d-grid">
+                <button type="submit" class="btn btn-primary">Giriş Yap</button>
+            </div>
+        </form>
+        <div class="text-center mt-3">
+            <a href="/Account/Register" class="text-primary">Hesabınız yok mu? Kayıt Ol</a>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,60 @@
+@using System.Text.Json
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    var bugun = DateTime.Now.ToString("dd MMMM yyyy");
+    var adSoyad = Context.Session.GetString("AdSoyad") ?? "Admin";
+}
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+<h2 class="admin-title">Hoş geldin Admin @adSoyad</h2>
+<p class="admin-date">Bugün: @bugun </p>
+
+<div class="admin-cards-container">
+    <div class="istatistik-kutular">
+        <div class="istatistik-card">👤 Kullanıcı<br><span>@ViewBag.ToplamKullanici</span></div>
+        <div class="istatistik-card">🙋 Gönüllü<br><span>@ViewBag.ToplamGonullu</span></div>
+        <div class="istatistik-card">📢 Talep<br><span>@ViewBag.ToplamTalep</span></div>
+        <div class="istatistik-card">🚨 Acil<br><span>@ViewBag.AcilTalep</span></div>
+    </div>
+    <div class="admin-flex-row">
+        <div class="admin-card recent-requests">
+            <h3>📌 Son Gelen Talepler (Önemli Olanlar Önce)</h3>
+            <ul>
+                @foreach (var talep in ViewBag.SonTalepler)
+                {
+                    var renk = "🟢";
+                    if (talep.Durum == "Yüksek") renk = "🔴";
+                    else if (talep.Durum == "Orta") renk = "🟡";
+
+                    <li>@renk [@talep.TalepTarihi.ToShortDateString()] – @talep.Aciklama</li>
+                }
+            </ul>
+        </div>
+        <div class="admin-card harita-card">
+            <h3>🗺️ Harita Üzerinde Talepler:</h3>
+            <div id="harita"></div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            var map = L.map('harita').setView([38.5, 35.0], 6);
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '© OpenStreetMap'
+            }).addTo(map);
+
+            var talepler = @Html.Raw(ViewBag.TalepKoordinatlarJson ?? "[]");
+
+            talepler.forEach(function (t) {
+                if (t.lat && t.lng) {
+                    L.marker([parseFloat(t.lat), parseFloat(t.lng)]).addTo(map)
+                        .bindPopup(`<b>${t.aciklama}</b><br/>Durum: ${t.durum}<br/>Sahip: ${t.adSoyad}`);
+                }
+            });
+        });
+    </script>
+}

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Admin Paneli</title>
+    <link rel="stylesheet" href="~/css/admin.css" />
+    
+
+</head>
+<body>
+    <div class="sidebar">
+        <h2>Afet Panel</h2>
+        <ul>
+            <li><a href="/Admin/Index">🏠 Anasayfa</a></li>
+            <li><a href="/Admin/Kullanicilar">👥 Kullanıcılar</a></li>
+            <li><a href="/Admin/Talepler">🆘 Talepler</a></li>
+        </ul>
+    </div>
+    <div class="main-content">
+        @RenderBody()
+    </div>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

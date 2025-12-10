@@ -1,0 +1,40 @@
+@model IEnumerable<dynamic>
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2>Talepler Listesi</h2>
+<table class="yardim-table responsive-table">
+    <thead>
+        <tr>
+            <th>Ad Soyad</th>
+            <th>Konum</th>
+            <th>Açıklama</th>
+            <th>Durum</th>
+            <th>Tarih</th>
+            <th>Yardım Durumu</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Talep.Kullanici?.AdSoyad</td>
+                <td>@item.Talep.Konum</td>
+                <td>@item.Talep.Aciklama</td>
+                <td>@item.Talep.Durum</td>
+                <td>@item.Talep.TalepTarihi.ToString("dd.MM.yyyy HH:mm")</td>
+                <td>
+                    @if (item.Yardim != null)
+                    {
+                        <span class="yardim-yapildi">Yardım Yapıldı</span>
+                    }
+                    else
+                    {
+                        <span class="yardim-yapilmadi">Yardım Yapılmadı</span>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table> 

@@ -1,0 +1,164 @@
+@model AfetYardımPlatformu.Models.Kullanici
+@{
+    ViewData["Title"] = "Kayıt Ol";
+}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
+<style>
+    .register-bg {
+        background: linear-gradient(120deg, #2563eb 0%, #60a5fa 100%);
+        min-height: 100vh;
+    }
+    .register-card {
+        max-width: 600px;
+        margin: 0 auto;
+        border-radius: 1.5rem;
+        background: rgba(255,255,255,0.97);
+        box-shadow: 0 4px 24px 0 rgba(30,64,175,0.10);
+        padding: 1rem 2.5rem 1rem 2.5rem;
+    }
+    .register-title {
+        font-weight: 700;
+        color: #2563eb;
+    }
+    .form-control {
+        border-radius: 1.2rem;
+        font-size: 1.1rem;
+    }
+    .btn-success {
+        border-radius: 2rem;
+        font-size: 1.1rem;
+        padding: 0.7rem 2rem;
+        background: linear-gradient(90deg, #38b2ac 0%, #3182ce 100%);
+        border: none;
+        color: #fff;
+        font-weight: 600;
+        box-shadow: 0 2px 8px 0 rgba(49,130,206,0.10);
+        transition: background 0.2s;
+    }
+    .btn-success:hover {
+        background: linear-gradient(90deg, #3182ce 0%, #38b2ac 100%);
+    }
+    .alert {
+        border-radius: 1rem;
+        font-size: 0.98rem;
+    }
+    .text-danger {
+        font-size: 0.93rem;
+        min-height: 18px;
+        display: block;
+    }
+    .mb-3 {
+        margin-bottom: 0.7rem !important;
+    }
+    /* media (max-width: 500px) {
+        .register-card {
+            padding: 1.2rem 0.5rem;
+        } */
+    }
+</style>
+
+<div class="register-bg d-flex align-items-center justify-content-center">
+    <div class="register-card">
+        <div class="text-center mb-4">
+            <span class="display-3 text-primary"><i class="bi bi-person-plus"></i></span>
+            <h2 class="register-title mb-2">Kayıt Ol</h2>
+            <p class="text-muted">Afet Yardım Platformu</p>
+        </div>
+        @if (ViewBag.Hata != null)
+        {
+            <div class="alert alert-danger">@ViewBag.Hata</div>
+        }
+        <form asp-action="Register" method="post">
+            <div class="mb-3">
+                <label class="form-label">Ad Soyad</label>
+                <input asp-for="AdSoyad" id="adSoyad" class="form-control" maxlength="50" required pattern="[A-Za-zÇçĞğİıÖöŞşÜü\s]+$" title="Sadece harf ve boşluk kullanabilirsiniz." />
+                <span class="text-danger" itemid="adSoyadHata"></span>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">TC Kimlik No</label>
+                <input asp-for="TcNo" id="tcInput" class="form-control" maxlength="11" required />
+                <span class="text-danger" id="tcError"></span>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Şifre</label>
+                <input asp-for="Sifre" id="sifre" type="password" class="form-control" required />
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Şifre Tekrar</label>
+                <input id="sifreTekrar" type="password" class="form-control" required />
+                <span class="text-danger" id="sifreUyari"></span>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Rol Seç</label>
+                <select asp-for="Rol" class="form-control">
+                    <option>Vatandas</option>
+                    <option>Gönüllü</option>
+                    <option>Admin</option>
+                </select>
+            </div>
+            <div class="d-grid">
+                <button type="submit" class="btn btn-success">Kayıt Ol</button>
+            </div>
+        </form>
+        <div class="text-center mt-3">
+            <a href="/Account/Login" class="text-primary">Zaten hesabın var mı? Giriş Yap</a>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const adSoyadInput = document.getElementById("adSoyad");
+        const adSoyadHata = document.getElementById("adSoyadHata");
+
+        adSoyadInput.addEventListener("input", function () {
+            const regex = /^[A-Za-zÇçĞğİıÖöŞşÜü\s]*$/;
+            const value = adSoyadInput.value;
+
+            if (!regex.test(value)) {
+                 adSoyadHata.textContent = "Sadece harf ve boşluk kullanabilirsiniz.";
+                 adSoyadInput.value = value.replace(/[^A-Za-zÇçĞğİıÖöŞşÜü\s]/g, "");
+            } else {
+                adSoyadHata.textContent = "";
+            }
+        });
+        adSoyadInput.addEventListener("blur",function(){
+            let words =adSoyadInput.value.toLowerCase().split(" ");
+            words =words.map(w=>w.charAt(0).toUpperCase()+w.slice(1));
+            adSoyadInput.value=words.join(" ");
+        });
+        const tcInput = document.getElementById("tcInput");
+        const tcError = document.getElementById("tcError");
+
+        tcInput.addEventListener("input", function () {
+            const value = tcInput.value;
+            if (!/^\d{0,11}$/.test(value)) {
+                tcError.textContent = "Sadece 11 haneli rakam giriniz.";
+                tcInput.value = value.replace(/\D/g, '').slice(0, 11);
+            } else {
+                tcError.textContent = "";
+            }
+        });
+
+        const sifre = document.getElementById("sifre");
+        const sifreTekrar = document.getElementById("sifreTekrar");
+        const sifreUyari = document.getElementById("sifreUyari");
+
+        sifreTekrar.addEventListener("input", function () {
+            if (sifre.value !== sifreTekrar.value) {
+                sifreUyari.textContent = "Şifreler uyuşmuyor!";
+            } else {
+                sifreUyari.textContent = "";
+            }
+        });
+
+        const form = document.querySelector("form");
+        form.addEventListener("submit", function(e) {
+            const regex = /^[A-Za-zÇçĞğİıÖöŞşÜü\s]+$/;
+            if (!regex.test(adSoyadInput.value) || adSoyadInput.value.trim() === "") {
+                adSoyadHata.textContent = "Sadece harf ve boşluk kullanabilirsiniz.";
+                e.preventDefault();
+            }
+        });
+    </script>
+}

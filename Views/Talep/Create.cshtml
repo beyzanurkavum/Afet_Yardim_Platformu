@@ -1,0 +1,106 @@
+@model AfetYardımPlatformu.Models.Talep
+
+@{
+    ViewData["Title"] = "Yardım Talebi Oluştur";
+}
+
+<div class="container mt-5">
+    <div style="display: flex; justify-content: flex-end; align-items: center; margin-bottom: 18px;">
+        <a href="/Talep" class="btn btn-primary" style="border-radius: 2rem; font-weight: 600; font-size: 1.05rem; padding: 0.5rem 1.5rem; box-shadow: 0 2px 8px 0 rgba(49,130,206,0.10); background: linear-gradient(90deg, #38b2ac 0%, #3182ce 100%); border: none; color: #fff;">Benim Taleplerim</a>
+    </div>
+    <div class="card shadow-lg rounded-4 border-0">
+        <div class="card-body p-4">
+            <h2 class="text-center text-primary mb-4">Yardım Talebi Oluştur</h2>
+
+            <form asp-action="Create" method="post">
+                @Html.ValidationSummary(true, "", new { @class = "text-danger mb-3" })
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Konum Gir (Enlem, Boylam):</label>
+                    <input asp-for="Konum" id="konumInput" class="form-control shadow-sm" placeholder="38.5,39.2" />
+                    @Html.ValidationMessageFor(m => m.Konum, "", new { @class = "text-danger small" })
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Adres (Otomatik):</label>
+                    <input type="text" id="adres" class="form-control shadow-sm" readonly />
+                </div>
+                <div class="mb-4">
+                    <label class="form-label fw-semibold">Konum Seç (Harita):</label>
+                    <div id="map" style="height: 400px; border-radius: 12px; border: 1px solid #ced4da;"></div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Açıklama:</label>
+                    <textarea asp-for="Aciklama" class="form-control shadow-sm" rows="4" placeholder="Yardım içeriğini açıklayınız..."></textarea>
+                    @Html.ValidationMessageFor(m => m.Aciklama, "", new { @class = "text-danger small" })
+                </div>
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-primary btn-lg rounded-pill">Talep Oluştur</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+}
+
+@section Scripts {
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script>
+        var map = L.map('map').setView([38.5, 39.2], 6);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap Katılımcıları'
+        }).addTo(map);
+
+        var marker;
+
+        function guncelleKonumVeAdres(lat, lng) {
+            if (marker) map.removeLayer(marker);
+            marker = L.marker([lat, lng]).addTo(map);
+            map.setView([lat, lng], 13);
+            document.getElementById('konumInput').value = `${lat},${lng}`;
+
+            fetch(`https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lng}&format=json`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data && data.display_name) {
+                        document.getElementById('adres').value = data.display_name;
+                    } else {
+                        document.getElementById('adres').value = "Adres bulunamadı";
+                    }
+                })
+                .catch(() => {
+                    document.getElementById('adres').value = "Adres alınamadı";
+                });
+        }
+
+        map.on('click', function (e) {
+            var lat = e.latlng.lat.toFixed(6);
+            var lng = e.latlng.lng.toFixed(6);
+            guncelleKonumVeAdres(lat, lng);
+        });
+
+        document.getElementById('konumInput').addEventListener('input', function () {
+            var val = this.value.split(',');
+            if (val.length === 2) {
+                var lat = parseFloat(val[0]);
+                var lng = parseFloat(val[1]);
+                if (!isNaN(lat) && !isNaN(lng)) {
+                    guncelleKonumVeAdres(lat, lng);
+                }
+            }
+        });
+
+        // Sayfa yüklenince tarayıcıdan konum al
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(function (position) {
+                var lat = position.coords.latitude.toFixed(6);
+                var lng = position.coords.longitude.toFixed(6);
+                guncelleKonumVeAdres(lat, lng);
+            });
+        }
+    </script>
+}
